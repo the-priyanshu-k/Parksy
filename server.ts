@@ -2,6 +2,7 @@ import 'dotenv/config';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import {
   calculateBillingBreakdown,
@@ -46,6 +47,9 @@ import {
 
 const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';
+const IS_MAIN_MODULE =
+  process.argv[1] !== undefined &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 // Ephemeral in-memory fallback signing secrets if env vars aren't configured
 const QR_SIGNING_SECRET =
@@ -53,7 +57,7 @@ const QR_SIGNING_SECRET =
 const SESSION_SECRET =
   process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
-const IS_SERVERLESS = process.env.VERCEL === '1' || process.env.PARKSY_SERVERLESS === '1';
+const IS_SERVERLESS = process.env.VERCEL === '1' || !IS_MAIN_MODULE;
 const DATA_DIR = IS_SERVERLESS ? '/tmp' : path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.resolve(DATA_DIR, 'parksy-store.json');
 
@@ -1753,7 +1757,7 @@ function registerApiRoutes(): void {
 
 registerApiRoutes();
 
-if (!IS_SERVERLESS) {
+if (IS_MAIN_MODULE && !IS_SERVERLESS) {
   app.use(
     '/src/assets/images',
     express.static(path.resolve(process.cwd(), 'src/assets/images'), {
