@@ -1752,7 +1752,7 @@ function registerApiRoutes(): void {
 
 registerApiRoutes();
 
-if (!process.env.VERCEL) {
+if (!process.env.VERCEL && process.env.PARKSY_SERVERLESS !== '1') {
   app.use(
     '/src/assets/images',
     express.static(path.resolve(process.cwd(), 'src/assets/images'), {
