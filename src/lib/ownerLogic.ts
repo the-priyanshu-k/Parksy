@@ -1,4 +1,4 @@
-import { doWindowsOverlap, type VehicleType } from './parkingLogic';
+import { doWindowsOverlap, type VehicleType } from './parkingLogic.ts';
 import type {
   OwnerBookingRecord,
   OwnerDashboardSection,

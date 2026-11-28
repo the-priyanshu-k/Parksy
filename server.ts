@@ -10,19 +10,19 @@ import {
   isSpaceAvailableForWindow,
   validateBookingWindow,
   type VehicleSpec,
-} from './src/lib/parkingLogic';
+} from './src/lib/parkingLogic.ts';
 import {
   DEFAULT_CENTER,
   INITIAL_LISTING_REVIEWS,
   SAMPLE_PARKING_SPACES,
   resolveParkingSpaceById,
   type ListingReview,
-} from './src/data/sampleSpaces';
+} from './src/data/sampleSpaces.ts';
 import {
   decodeEncodedPolyline,
   parseGoogleDurationSeconds,
   type RouteStepItem,
-} from './src/lib/routeUtils';
+} from './src/lib/routeUtils.ts';
 import type {
   BookingRecord,
   MessageRecord,
@@ -42,7 +42,7 @@ import {
   syncCustomerMessageToOwner,
   syncCustomerReviewToOwner,
   type OwnerServerContext,
-} from './serverOwnerRoutes';
+} from './serverOwnerRoutes.ts';
 
 const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';

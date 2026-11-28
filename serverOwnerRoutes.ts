@@ -6,7 +6,7 @@ import {
   type FacilityKey,
   type ParkingSpace,
   type ParkingType,
-} from './src/lib/parkingLogic';
+} from './src/lib/parkingLogic.ts';
 import {
   OWNER_COMMISSION_RATE,
   calculateOwnerTransaction,
@@ -15,7 +15,7 @@ import {
   mapOwnerCategoriesToVehicleTypes,
   validateAvailabilityBlock,
   validateListingDeletion,
-} from './src/lib/ownerLogic';
+} from './src/lib/ownerLogic.ts';
 import type {
   BookingRecord,
   MessageRecord,

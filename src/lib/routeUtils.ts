@@ -1,4 +1,4 @@
-import { haversineDistanceKm } from './parkingLogic';
+import { haversineDistanceKm } from './parkingLogic.ts';
 
 export interface LatLngPoint {
   lat: number;

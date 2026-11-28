@@ -4,7 +4,7 @@ import {
   type ParkingSpace,
   type ParkingType,
   type VehicleType,
-} from '../lib/parkingLogic';
+} from '../lib/parkingLogic.ts';
 
 export interface ListingReview {
   id: string;
@@ -1104,4 +1104,3 @@ export function resolveParkingSpaceById(
 
   return buildDynamicParkingSpace(lat, lng, slotIndex, areaLabel || 'Local Area', areaLabel || '');
 }
-
