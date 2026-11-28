@@ -23,7 +23,7 @@ View your app in AI Studio: https://ai.studio/apps/507bb90a-920c-4700-80ef-ed137
 
 Import the project into Vercel and deploy with the repository's `vercel.json`
 configuration. The Vite frontend is published from `dist`, and API requests are
-handled by the catch-all function in `api/[...path].ts`.
+routed to the Express handler in `api/router.ts`.
 
 Set any required server environment variables in the Vercel project settings,
 including `QR_SIGNING_SECRET`, `SESSION_SECRET`, and `GOOGLE_MAPS_SERVER_KEY`
