@@ -54,7 +54,7 @@ const QR_SIGNING_SECRET =
 const SESSION_SECRET =
   process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.VERCEL ? '/tmp' : path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.resolve(DATA_DIR, 'parksy-store.json');
 
 interface StoredAccount {
@@ -467,10 +467,10 @@ function requireAuth(
   return { ...session, workspace };
 }
 
-async function startServer() {
-  const app = express();
-  app.use(express.json({ limit: '6mb' }));
+const app = express();
+app.use(express.json({ limit: '6mb' }));
 
+function registerApiRoutes(): void {
   // ── Health / Config Status ──────────────────────────────────────────────
   app.get('/api/config/status', (_req, res) => {
     res.json({
@@ -1749,8 +1749,11 @@ async function startServer() {
 
   // ── Mount Complete Parksy Owner Dashboard & Public Listings API ─────────
   registerOwnerRoutes(app, ownerServerCtx);
+}
 
-  // ── Serve static image assets directly with browser caching ─────────────
+registerApiRoutes();
+
+if (!process.env.VERCEL) {
   app.use(
     '/src/assets/images',
     express.static(path.resolve(process.cwd(), 'src/assets/images'), {
@@ -1759,24 +1762,28 @@ async function startServer() {
     })
   );
 
-  // ── Mount Vite Middleware in Dev / Serve Static Dist in Prod ────────────
   if (!IS_PROD) {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
+    const startDevServer = async () => {
+      const vite = await createViteServer({
+        server: { middlewareMode: true },
+        appType: 'spa',
+      });
+      app.use(vite.middlewares);
+      app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Parksy server listening on http://localhost:${PORT}`);
+      });
+    };
+    void startDevServer();
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.resolve(distDir, 'index.html'));
     });
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Parksy server listening on http://localhost:${PORT}`);
+    });
   }
-
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Parksy server listening on http://localhost:${PORT}`);
-  });
 }
 
-void startServer();
+export default app;
