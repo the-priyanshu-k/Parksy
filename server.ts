@@ -3,7 +3,6 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
-import { createServer as createViteServer } from 'vite';
 import {
   calculateBillingBreakdown,
   calculateCancellationRefund,
@@ -1764,6 +1763,7 @@ if (!process.env.VERCEL) {
 
   if (!IS_PROD) {
     const startDevServer = async () => {
+      const { createServer: createViteServer } = await import('vite');
       const vite = await createViteServer({
         server: { middlewareMode: true },
         appType: 'spa',
