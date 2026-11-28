@@ -1,7 +1,9 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
 process.env.PARKSY_SERVERLESS = '1';
-const appPromise = import('../server').then((module) => module.default);
+const appPromise = import('../server')
+  .then((module) => ({ app: module.default }))
+  .catch((error: unknown) => ({ error }));
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const requestUrl = new URL(req.url || '/', 'http://vercel.local');
@@ -15,7 +17,9 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   }
 
   try {
-    const app = await appPromise;
+    const result = await appPromise;
+    if ('error' in result) throw result.error;
+    const app = result.app;
     app(req, res);
   } catch (error) {
     console.error('Parksy API initialization failed:', error);
