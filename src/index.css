@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@layer base {
+  #dashboard-root {
+    font-family: "Plus Jakarta Sans", "Inter Tight", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+/* Unlayered override so Tailwind v4 @layer utilities (.font-mono) never renders
+   harsh slashed-zero monospace numerals inside the Parksy User Dashboard. */
+#dashboard-root .font-mono,
+#dashboard-root input,
+#dashboard-root select,
+#dashboard-root textarea {
+  font-family: "Plus Jakarta Sans", "Inter Tight", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.005em;
+}
+
+body.parksy-dashboard-active > header.nav,
+body.parksy-dashboard-active > main,
+body.parksy-dashboard-active > #authPage,
+body.parksy-dashboard-active > #dropOverlay {
+  display: none !important;
+}
+
+body.parksy-dashboard-active {
+  background: #f6f8f6 !important;
+  overflow: auto !important;
+}

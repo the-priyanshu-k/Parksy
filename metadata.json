@@ -1,0 +1,6 @@
+{
+  "name": "Mossline — Measure the Living Planet",
+  "description": "Pinned scroll-driven landing page for Mossline with 24 fps frame-cached motion video scrubbing, interactive ecosystem hotspots, carbon balance telemetry, and tilting solution cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

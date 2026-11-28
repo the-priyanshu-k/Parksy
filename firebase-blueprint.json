@@ -1,0 +1,278 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, personal details, verification flags, and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "dateOfBirth": { "type": "string", "maxLength": 20 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "roleMode": { "type": "string", "enum": ["user", "owner"] },
+        "emailVerified": { "type": "boolean" },
+        "phoneVerified": { "type": "boolean" },
+        "identityStatus": { "type": "string", "enum": ["unverified", "pending", "verified"] },
+        "currency": { "type": "string", "enum": ["INR", "USD", "GBP", "EUR"] },
+        "language": { "type": "string", "maxLength": 24 },
+        "notificationsEnabled": { "type": "boolean" },
+        "deletionRequested": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "roleMode", "currency", "language", "createdAt", "updatedAt"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "User-registered vehicle with type, plate, and dimensions for parking compatibility checks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nickname": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "vehicleType": { "type": "string", "enum": ["Hatchback", "Sedan", "SUV", "Motorcycle", "Van", "Other"] },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "plateNumber": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "color": { "type": "string", "maxLength": 40 },
+        "lengthMeters": { "type": "number" },
+        "widthMeters": { "type": "number" },
+        "heightMeters": { "type": "number" },
+        "isDefault": { "type": "boolean" },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "nickname", "vehicleType", "brand", "model", "plateNumber", "lengthMeters", "widthMeters", "heightMeters", "isDefault", "createdAt", "updatedAt"]
+    },
+    "ParkingListing": {
+      "title": "ParkingListing",
+      "description": "Public parking space listing metadata, pricing, dimensions, facilities, and owner summary.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "maxLength": 100 },
+        "ownerVerified": { "type": "boolean" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "parkingType": { "type": "string", "enum": ["Private driveway", "Garage", "Apartment parking", "Basement parking", "Gated residential parking", "Open parking", "Commercial parking"] },
+        "address": { "type": "string", "maxLength": 240 },
+        "neighborhood": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 80 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "hourlyRate": { "type": "number" },
+        "dailyRate": { "type": "number" },
+        "overnightRate": { "type": "number" },
+        "minDurationHours": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "maxLengthMeters": { "type": "number" },
+        "maxWidthMeters": { "type": "number" },
+        "maxHeightMeters": { "type": "number" },
+        "allowedVehicleTypes": { "type": "array" },
+        "facilities": { "type": "array" },
+        "photos": { "type": "array" },
+        "accessInstructions": { "type": "string", "maxLength": 600 },
+        "entryExitRules": { "type": "string", "maxLength": 600 },
+        "cancellationPolicy": { "type": "string", "maxLength": 300 },
+        "isAvailable": { "type": "boolean" },
+        "isSampleListing": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "ownerName", "ownerVerified", "title", "parkingType", "address", "lat", "lng", "hourlyRate", "dailyRate", "overnightRate", "maxLengthMeters", "maxWidthMeters", "maxHeightMeters", "isAvailable", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "User parking reservation with time window, billing totals, status, and signed QR credential token.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingTitle": { "type": "string", "maxLength": 140 },
+        "listingPhoto": { "type": "string", "maxLength": 500 },
+        "listingAddress": { "type": "string", "maxLength": 240 },
+        "listingLat": { "type": "number" },
+        "listingLng": { "type": "number" },
+        "ownerName": { "type": "string", "maxLength": 100 },
+        "vehicleId": { "type": "string", "maxLength": 128 },
+        "vehicleLabel": { "type": "string", "maxLength": 120 },
+        "vehiclePlate": { "type": "string", "maxLength": 24 },
+        "startIso": { "type": "string", "maxLength": 40 },
+        "endIso": { "type": "string", "maxLength": 40 },
+        "durationHours": { "type": "number" },
+        "parkingCharge": { "type": "number" },
+        "platformFee": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "bookingStatus": { "type": "string", "enum": ["upcoming", "active", "completed", "cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "processing", "successful", "failed", "cancelled", "refund_pending", "refunded", "partially_refunded"] },
+        "paymentId": { "type": "string", "maxLength": 128 },
+        "paymentMethod": { "type": "string", "maxLength": 60 },
+        "qrToken": { "type": "string", "maxLength": 256 },
+        "qrStatus": { "type": "string", "enum": ["valid", "used", "expired", "revoked"] },
+        "accessInstructions": { "type": "string", "maxLength": 600 },
+        "cancellationDeadlineIso": { "type": "string", "maxLength": 40 },
+        "refundAmount": { "type": "number" },
+        "reviewSubmitted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "listingId", "listingTitle", "vehicleId", "vehiclePlate", "startIso", "endIso", "totalAmount", "bookingStatus", "paymentStatus", "qrToken", "qrStatus", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Payment transaction record with Razorpay test-mode verification status and refund tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingTitle": { "type": "string", "maxLength": 140 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "method": { "type": "string", "maxLength": 60 },
+        "gatewayMode": { "type": "string", "enum": ["razorpay_test", "simulated_test"] },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "processing", "successful", "failed", "cancelled", "refund_pending", "refunded", "partially_refunded"] },
+        "refundAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "bookingId", "amount", "currency", "method", "gatewayMode", "status", "createdAt", "updatedAt"]
+    },
+    "SavedParking": {
+      "title": "SavedParking",
+      "description": "User saved/favourite parking space reference.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "listingId", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "In-app conversation message between a user and parking owner linked to a listing or booking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "threadId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingId": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 100 },
+        "listingTitle": { "type": "string", "maxLength": 140 },
+        "sender": { "type": "string", "enum": ["user", "owner"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "threadId", "listingId", "ownerName", "listingTitle", "sender", "body", "read", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification entry with read indicator and click-through destination.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["booking", "payment", "qr", "message", "system"] },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 500 },
+        "targetTab": { "type": "string", "maxLength": 40 },
+        "relatedId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "category", "title", "body", "targetTab", "read", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "User support ticket or booking issue report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["access_issue", "payment_refund", "qr_problem", "listing_mismatch", "account_help", "other"] },
+        "priority": { "type": "string", "enum": ["normal", "urgent"] },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "in_review", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "category", "priority", "subject", "description", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified post-booking review with category ratings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "listingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rating": { "type": "number" },
+        "safetyRating": { "type": "number" },
+        "accuracyRating": { "type": "number" },
+        "accessRating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "authorName", "listingId", "bookingId", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile isolated strictly to the owning user or admin."
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "User-owned vehicles used for booking and dimensional compatibility checks."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/ParkingListing" },
+      "description": "Publicly discoverable parking spaces (non-PII listing catalog)."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "User parking reservations and persisted QR access credentials."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "User payment transactions and refund statuses."
+    },
+    "/favourites/{favId}": {
+      "schema": { "$ref": "#/entities/SavedParking" },
+      "description": "User saved/favourite parking space mappings."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "In-app booking/listing chat messages between user and owner."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notification center entries."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "User support tickets and urgent access reports."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Post-booking user reviews for parking spaces."
+    }
+  }
+}
