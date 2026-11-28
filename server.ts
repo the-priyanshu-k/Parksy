@@ -2,7 +2,6 @@ import 'dotenv/config';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import express from 'express';
 import {
   calculateBillingBreakdown,
@@ -49,7 +48,7 @@ const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';
 const IS_MAIN_MODULE =
   process.argv[1] !== undefined &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  /^server\.(?:ts|js)$/.test(path.basename(process.argv[1]));
 
 // Ephemeral in-memory fallback signing secrets if env vars aren't configured
 const QR_SIGNING_SECRET =
