@@ -53,7 +53,8 @@ const QR_SIGNING_SECRET =
 const SESSION_SECRET =
   process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
-const DATA_DIR = process.env.VERCEL ? '/tmp' : path.resolve(process.cwd(), 'data');
+const IS_SERVERLESS = process.env.VERCEL === '1' || process.env.PARKSY_SERVERLESS === '1';
+const DATA_DIR = IS_SERVERLESS ? '/tmp' : path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.resolve(DATA_DIR, 'parksy-store.json');
 
 interface StoredAccount {
@@ -1752,7 +1753,7 @@ function registerApiRoutes(): void {
 
 registerApiRoutes();
 
-if (!process.env.VERCEL && process.env.PARKSY_SERVERLESS !== '1') {
+if (!IS_SERVERLESS) {
   app.use(
     '/src/assets/images',
     express.static(path.resolve(process.cwd(), 'src/assets/images'), {
